@@ -1,0 +1,38 @@
+# open-data-tools
+
+Small, dependency-free Node.js tools for public data sources that changed or are awkward to use in 2026. Each tool is a plain ES module plus a command-line script that prints JSON Lines.
+
+| Tool | What it does | Source |
+|---|---|---|
+| [steam-reviews](steam-reviews/) | Steam user reviews and game data through the **new** `IUserReviewsService/GetAppReviews` API (the old `store.steampowered.com/appreviews` endpoint was switched off on 22 October 2026) | Steam Web API |
+| [workday-jobs](workday-jobs/) | Job postings from any Workday career site (`*.myworkdayjobs.com`), past the 2,000-result cap | Workday's public career-site JSON |
+| [rdap-domain-check](rdap-domain-check/) | Domain availability and registration data through RDAP, the IETF successor of WHOIS, with DNS-over-HTTPS fallback | IANA RDAP bootstrap + registries |
+
+No API keys, no browser, no proxy. Requires Node.js 20 or newer.
+
+```bash
+git clone https://github.com/SNDiger/open-data-tools.git
+cd open-data-tools
+node steam-reviews/cli.js 620 --max 200 > portal2-reviews.jsonl
+node workday-jobs/cli.js https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite --max 100 > nvidia-jobs.jsonl
+node rdap-domain-check/cli.js mybrand.com mybrand.io mybrand.ai
+```
+
+## Need it hosted?
+
+Every tool here also runs as a hosted Apify Actor with scheduling, CSV/Excel export, webhooks, and an API, so you do not have to run or maintain anything. You pay per result and Apify gives new accounts free monthly credit:
+
+- [Steam Reviews Scraper](https://apify.com/rotiro/steam-scraper)
+- [Workday Jobs Scraper](https://apify.com/rotiro/workday-jobs-scraper)
+- [Domain Availability Checker & WHOIS (RDAP) + DNS](https://apify.com/rotiro/domain-checker)
+
+More hosted tools from the same author: [Career Site Jobs Scraper (Greenhouse, Lever, Ashby and 12 more ATS)](https://apify.com/rotiro/ats-jobs-scraper), [Company Hiring Signals](https://apify.com/rotiro/company-hiring-signals), [SEC EDGAR Scraper](https://apify.com/rotiro/sec-edgar-scraper), [Hacker News Scraper](https://apify.com/rotiro/hacker-news-scraper), [Bluesky Scraper](https://apify.com/rotiro/bluesky-scraper), [App Store Scraper](https://apify.com/rotiro/app-store-scraper), [Apple Podcasts Scraper](https://apify.com/rotiro/apple-podcasts-scraper), [EU TED Tenders Scraper](https://apify.com/rotiro/eu-tenders-scraper), [UK Find a Tender Scraper](https://apify.com/rotiro/uk-tenders-scraper), [OpenAlex Papers Scraper](https://apify.com/rotiro/openalex-papers-scraper).
+
+## Notes
+
+- Use these tools within each source's terms of use and rate limits. The clients already throttle and retry politely.
+- This code was written and is maintained with the help of an AI assistant (Claude). Issues and pull requests are welcome.
+
+## License
+
+MIT
