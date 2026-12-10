@@ -6,6 +6,7 @@ Small, dependency-free Node.js tools for public data sources that changed or are
 |---|---|---|
 | [steam-reviews](steam-reviews/) | Steam user reviews and game data through the **new** `IUserReviewsService/GetAppReviews` API (the old `store.steampowered.com/appreviews` endpoint was switched off on 22 October 2026) | Steam Web API |
 | [workday-jobs](workday-jobs/) | Job postings from any Workday career site (`*.myworkdayjobs.com`), past the 2,000-result cap | Workday's public career-site JSON |
+| [app-store-reviews](app-store-reviews/) | Apple App Store customer reviews (rating, title, text, version, date) per country, up to 500 per app and country | Apple customer-reviews RSS |
 | [bluesky-search](bluesky-search/) | Bluesky post search **without an account** (keywords, hashtags, date range, language, author), paging past 100 results | Bluesky AppView API |
 | [hn-who-is-hiring](hn-who-is-hiring/) | Hacker News monthly "Who is hiring?" threads as structured job posts (company, roles, location, remote, salary, visa) | HN Algolia API |
 | [rdap-domain-check](rdap-domain-check/) | Domain availability and registration data through RDAP, the IETF successor of WHOIS, with DNS-over-HTTPS fallback | IANA RDAP bootstrap + registries |
@@ -20,6 +21,7 @@ node workday-jobs/cli.js https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCare
 node rdap-domain-check/cli.js mybrand.com mybrand.io mybrand.ai
 node bluesky-search/cli.js "#opendata" --max 300 > opendata-posts.jsonl
 node hn-who-is-hiring/cli.js --months 3 --keyword rust --remote > rust-jobs.jsonl
+node app-store-reviews/cli.js 310633997 --country us,gb --max 200 > whatsapp-reviews.jsonl
 ```
 
 ## Need it hosted?
@@ -31,8 +33,9 @@ Every tool here also runs as a hosted Apify Actor with scheduling, CSV/Excel exp
 - [Domain Availability Checker & WHOIS (RDAP) + DNS](https://apify.com/rotiro/domain-checker)
 - [Bluesky Scraper](https://apify.com/rotiro/bluesky-scraper)
 - [Hacker News Scraper](https://apify.com/rotiro/hacker-news-scraper)
+- [App Store Scraper](https://apify.com/rotiro/app-store-scraper)
 
-More hosted tools from the same author: [Career Site Jobs Scraper (Greenhouse, Lever, Ashby and 12 more ATS)](https://apify.com/rotiro/ats-jobs-scraper), [Company Hiring Signals](https://apify.com/rotiro/company-hiring-signals), [SEC EDGAR Scraper](https://apify.com/rotiro/sec-edgar-scraper), [App Store Scraper](https://apify.com/rotiro/app-store-scraper), [Apple Podcasts Scraper](https://apify.com/rotiro/apple-podcasts-scraper), [EU TED Tenders Scraper](https://apify.com/rotiro/eu-tenders-scraper), [UK Find a Tender Scraper](https://apify.com/rotiro/uk-tenders-scraper), [OpenAlex Papers Scraper](https://apify.com/rotiro/openalex-papers-scraper).
+More hosted tools from the same author: [Career Site Jobs Scraper (Greenhouse, Lever, Ashby and 12 more ATS)](https://apify.com/rotiro/ats-jobs-scraper), [Company Hiring Signals](https://apify.com/rotiro/company-hiring-signals), [SEC EDGAR Scraper](https://apify.com/rotiro/sec-edgar-scraper), [Apple Podcasts Scraper](https://apify.com/rotiro/apple-podcasts-scraper), [EU TED Tenders Scraper](https://apify.com/rotiro/eu-tenders-scraper), [UK Find a Tender Scraper](https://apify.com/rotiro/uk-tenders-scraper), [OpenAlex Papers Scraper](https://apify.com/rotiro/openalex-papers-scraper).
 
 ## Notes
 
