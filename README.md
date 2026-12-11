@@ -5,6 +5,7 @@ Small, dependency-free Node.js tools for public data sources that changed or are
 | Tool | What it does | Source |
 |---|---|---|
 | [steam-reviews](steam-reviews/) | Steam user reviews and game data through the **new** `IUserReviewsService/GetAppReviews` API (the old `store.steampowered.com/appreviews` endpoint was switched off on 22 October 2026) | Steam Web API |
+| [ats-jobs](ats-jobs/) | Open jobs of any company on Greenhouse, Lever or Ashby (title, location, department, URL, salary where published) | Greenhouse, Lever and Ashby public job-board APIs |
 | [workday-jobs](workday-jobs/) | Job postings from any Workday career site (`*.myworkdayjobs.com`), past the 2,000-result cap | Workday's public career-site JSON |
 | [app-store-reviews](app-store-reviews/) | Apple App Store customer reviews (rating, title, text, version, date) per country, up to 500 per app and country | Apple customer-reviews RSS |
 | [bluesky-search](bluesky-search/) | Bluesky post search **without an account** (keywords, hashtags, date range, language, author), paging past 100 results | Bluesky AppView API |
@@ -17,6 +18,7 @@ No API keys, no browser, no proxy. Requires Node.js 20 or newer.
 git clone https://github.com/SNDiger/open-data-tools.git
 cd open-data-tools
 node steam-reviews/cli.js 620 --max 200 > portal2-reviews.jsonl
+node ats-jobs/cli.js https://boards.greenhouse.io/stripe lever:palantir --title engineer > eng-jobs.jsonl
 node workday-jobs/cli.js https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite --max 100 > nvidia-jobs.jsonl
 node rdap-domain-check/cli.js mybrand.com mybrand.io mybrand.ai
 node bluesky-search/cli.js "#opendata" --max 300 > opendata-posts.jsonl
@@ -30,12 +32,13 @@ Every tool here also runs as a hosted Apify Actor with scheduling, CSV/Excel exp
 
 - [Steam Reviews Scraper](https://apify.com/rotiro/steam-scraper)
 - [Workday Jobs Scraper](https://apify.com/rotiro/workday-jobs-scraper)
+- [Career Site Jobs Scraper (Greenhouse, Lever, Ashby and 12 more ATS)](https://apify.com/rotiro/ats-jobs-scraper)
 - [Domain Availability Checker & WHOIS (RDAP) + DNS](https://apify.com/rotiro/domain-checker)
 - [Bluesky Scraper](https://apify.com/rotiro/bluesky-scraper)
 - [Hacker News Scraper](https://apify.com/rotiro/hacker-news-scraper)
 - [App Store Scraper](https://apify.com/rotiro/app-store-scraper)
 
-More hosted tools from the same author: [Career Site Jobs Scraper (Greenhouse, Lever, Ashby and 12 more ATS)](https://apify.com/rotiro/ats-jobs-scraper), [Company Hiring Signals](https://apify.com/rotiro/company-hiring-signals), [SEC EDGAR Scraper](https://apify.com/rotiro/sec-edgar-scraper), [Apple Podcasts Scraper](https://apify.com/rotiro/apple-podcasts-scraper), [EU TED Tenders Scraper](https://apify.com/rotiro/eu-tenders-scraper), [UK Find a Tender Scraper](https://apify.com/rotiro/uk-tenders-scraper), [OpenAlex Papers Scraper](https://apify.com/rotiro/openalex-papers-scraper).
+More hosted tools from the same author: [Company Hiring Signals](https://apify.com/rotiro/company-hiring-signals), [SEC EDGAR Scraper](https://apify.com/rotiro/sec-edgar-scraper), [Apple Podcasts Scraper](https://apify.com/rotiro/apple-podcasts-scraper), [EU TED Tenders Scraper](https://apify.com/rotiro/eu-tenders-scraper), [UK Find a Tender Scraper](https://apify.com/rotiro/uk-tenders-scraper), [OpenAlex Papers Scraper](https://apify.com/rotiro/openalex-papers-scraper).
 
 ## Notes
 
