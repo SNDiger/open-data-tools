@@ -1,4 +1,5 @@
-// Open jobs of one company from the public job-board APIs of Greenhouse, Lever and Ashby (no key, no login).
+// Open jobs of one company from the public job-board APIs of Greenhouse, Lever, Ashby,
+// SmartRecruiters, Recruitee and Workable (no key, no login).
 
 const UA = { 'user-agent': 'open-data-tools/ats-jobs' };
 
@@ -15,7 +16,8 @@ async function getJson(url, tries = 4) {
 const text = (html) => (html || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim();
 const unescape = (s) => (s || '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
 
-/** "https://boards.greenhouse.io/stripe", "jobs.lever.co/spotify", "jobs.ashbyhq.com/openai" or "greenhouse:stripe". */
+/** A board URL (boards.greenhouse.io/stripe, jobs.lever.co/x, jobs.ashbyhq.com/openai, jobs.smartrecruiters.com/x,
+ *  x.recruitee.com, apply.workable.com/x) or "ats:slug". */
 export function parseBoard(s) {
     const t = String(s).trim();
     let m = t.match(/greenhouse\.io\/(?:embed\/job_board\?for=)?([\w-]+)/i) || t.match(/^greenhouse:([\w-]+)$/i);
@@ -24,6 +26,12 @@ export function parseBoard(s) {
     if (m) return { ats: 'lever', slug: m[1] };
     m = t.match(/ashbyhq\.com\/([\w.%-]+)/i) || t.match(/^ashby:([\w.%-]+)$/i);
     if (m) return { ats: 'ashby', slug: decodeURIComponent(m[1]) };
+    m = t.match(/(?:careers|jobs)\.smartrecruiters\.com\/([\w-]+)/i) || t.match(/^smartrecruiters:([\w-]+)$/i);
+    if (m) return { ats: 'smartrecruiters', slug: m[1] };
+    m = t.match(/^(?:https?:\/\/)?([a-z0-9-]+)\.recruitee\.com/i) || t.match(/^recruitee:([\w-]+)$/i);
+    if (m) return { ats: 'recruitee', slug: m[1].toLowerCase() };
+    m = t.match(/apply\.workable\.com\/([\w-]+)/i) || t.match(/^workable:([\w-]+)$/i);
+    if (m) return { ats: 'workable', slug: m[1] };
     return null;
 }
 
@@ -56,6 +64,45 @@ export async function fetchJobs({ ats, slug }, { descriptions = false } = {}) {
             url: j.jobUrl, publishedAt: j.publishedAt ?? null,
             salary: j.compensation?.compensationTierSummary ?? null,
             description: descriptions ? j.descriptionPlain ?? text(j.descriptionHtml) : undefined,
+        }));
+    }
+    if (ats === 'smartrecruiters') {
+        // Lists postings 100 at a time; descriptions need one extra request per job.
+        const out = [];
+        for (let offset = 0; ; offset += 100) {
+            const d = await getJson(`https://api.smartrecruiters.com/v1/companies/${encodeURIComponent(slug)}/postings?limit=100&offset=${offset}`);
+            if (!d) return null;
+            for (const p of d.content || []) {
+                const detail = descriptions ? await getJson(`https://api.smartrecruiters.com/v1/companies/${encodeURIComponent(slug)}/postings/${p.id}`) : null;
+                const sec = detail?.jobAd?.sections || {};
+                out.push({
+                    ats, company: p.company?.name || slug, id: String(p.id), title: p.name?.trim(),
+                    location: p.location?.fullLocation || [p.location?.city, p.location?.country?.toUpperCase()].filter(Boolean).join(', ') || null,
+                    department: p.department?.label || null, remote: p.location?.remote ?? null,
+                    url: detail?.postingUrl || `https://jobs.smartrecruiters.com/${slug}/${p.id}`, postedAt: p.releasedDate ?? null,
+                    description: descriptions ? text(['jobDescription', 'qualifications', 'additionalInformation'].map((k) => sec[k]?.text || '').join(' ')) : undefined,
+                });
+            }
+            if (!d.content?.length || offset + 100 >= (d.totalFound || 0)) return out;
+        }
+    }
+    if (ats === 'recruitee') {
+        const d = await getJson(`https://${encodeURIComponent(slug)}.recruitee.com/api/offers/`);
+        return d && (d.offers || []).map((o) => ({
+            ats, company: o.company_name || slug, id: String(o.id), title: o.title?.trim(), location: o.location || null,
+            department: o.department || null, remote: o.remote ?? null, url: o.careers_url, postedAt: o.published_at || o.created_at || null,
+            salary: o.salary && (o.salary.min || o.salary.max) ? `${o.salary.min ?? ''}-${o.salary.max ?? ''} ${o.salary.currency ?? ''} ${o.salary.period ?? ''}`.trim() : null,
+            description: descriptions ? text([o.description, o.requirements].filter(Boolean).join(' ')) : undefined,
+        }));
+    }
+    if (ats === 'workable') {
+        const d = await getJson(`https://apply.workable.com/api/v1/widget/accounts/${encodeURIComponent(slug)}?details=${descriptions}`);
+        return d && (d.jobs || []).map((j) => ({
+            ats, company: d.name || slug, id: j.shortcode, title: j.title?.trim(),
+            location: [j.city, j.state, j.country].filter(Boolean).join(', ') || null,
+            department: j.department || null, remote: j.telecommuting ?? null, url: j.url || j.shortlink,
+            postedAt: j.published_on || j.created_at || null,
+            description: descriptions ? text(j.description) : undefined,
         }));
     }
     throw new Error(`Unsupported ATS: ${ats}`);
