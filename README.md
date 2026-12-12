@@ -5,7 +5,7 @@ Small, dependency-free Node.js tools for public data sources that changed or are
 | Tool | What it does | Source |
 |---|---|---|
 | [steam-reviews](steam-reviews/) | Steam user reviews and game data through the **new** `IUserReviewsService/GetAppReviews` API (the old `store.steampowered.com/appreviews` endpoint was switched off on 22 October 2026) | Steam Web API |
-| [ats-jobs](ats-jobs/) | Open jobs of any company on Greenhouse, Lever or Ashby (title, location, department, URL, salary where published) | Greenhouse, Lever and Ashby public job-board APIs |
+| [ats-jobs](ats-jobs/) | Open jobs of any company on Greenhouse, Lever, Ashby, SmartRecruiters, Recruitee or Workable (title, location, department, URL, salary where published) | Public job-board APIs of those six ATS |
 | [workday-jobs](workday-jobs/) | Job postings from any Workday career site (`*.myworkdayjobs.com`), past the 2,000-result cap | Workday's public career-site JSON |
 | [app-store-reviews](app-store-reviews/) | Apple App Store customer reviews (rating, title, text, version, date) per country, up to 500 per app and country | Apple customer-reviews RSS |
 | [bluesky-search](bluesky-search/) | Bluesky post search **without an account** (keywords, hashtags, date range, language, author), paging past 100 results | Bluesky AppView API |
