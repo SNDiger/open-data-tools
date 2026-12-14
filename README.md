@@ -5,6 +5,7 @@ Small, dependency-free Node.js tools for public data sources that changed or are
 | Tool | What it does | Source |
 |---|---|---|
 | [steam-reviews](steam-reviews/) | Steam user reviews and game data through the **new** `IUserReviewsService/GetAppReviews` API (the old `store.steampowered.com/appreviews` endpoint was switched off on 22 October 2026) | Steam Web API |
+| [steam-charts](steam-charts/) | Steam charts: top 100 most played (peak players, last week's rank), top sellers, specials, new releases and coming soon with prices and discounts | Steam Web API + store feed |
 | [ats-jobs](ats-jobs/) | Open jobs of any company on Greenhouse, Lever, Ashby, SmartRecruiters, Recruitee or Workable (title, location, department, URL, salary where published) | Public job-board APIs of those six ATS |
 | [workday-jobs](workday-jobs/) | Job postings from any Workday career site (`*.myworkdayjobs.com`), past the 2,000-result cap | Workday's public career-site JSON |
 | [app-store-reviews](app-store-reviews/) | Apple App Store customer reviews (rating, title, text, version, date) per country, up to 500 per app and country | Apple customer-reviews RSS |
@@ -18,6 +19,7 @@ No API keys, no browser, no proxy. Requires Node.js 20 or newer.
 git clone https://github.com/SNDiger/open-data-tools.git
 cd open-data-tools
 node steam-reviews/cli.js 620 --max 200 > portal2-reviews.jsonl
+node steam-charts/cli.js specials --cc gb > uk-deals.jsonl
 node ats-jobs/cli.js https://boards.greenhouse.io/stripe lever:palantir --title engineer > eng-jobs.jsonl
 node workday-jobs/cli.js https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite --max 100 > nvidia-jobs.jsonl
 node rdap-domain-check/cli.js mybrand.com mybrand.io mybrand.ai
