@@ -9,6 +9,7 @@ Small, dependency-free Node.js tools for public data sources that changed or are
 | [ats-jobs](ats-jobs/) | Open jobs of any company on Greenhouse, Lever, Ashby, SmartRecruiters, Recruitee or Workable (title, location, department, URL, salary where published) | Public job-board APIs of those six ATS |
 | [workday-jobs](workday-jobs/) | Job postings from any Workday career site (`*.myworkdayjobs.com`), past the 2,000-result cap | Workday's public career-site JSON |
 | [app-store-reviews](app-store-reviews/) | Apple App Store customer reviews (rating, title, text, version, date) per country, up to 500 per app and country | Apple customer-reviews RSS |
+| [podcast-episodes](podcast-episodes/) | Apple Podcasts search, top charts by genre, and full episode lists from each podcast's RSS feed | iTunes Search API + podcast RSS |
 | [bluesky-search](bluesky-search/) | Bluesky post search **without an account** (keywords, hashtags, date range, language, author), paging past 100 results | Bluesky AppView API |
 | [hn-who-is-hiring](hn-who-is-hiring/) | Hacker News monthly "Who is hiring?" threads as structured job posts (company, roles, location, remote, salary, visa) | HN Algolia API |
 | [ted-tenders](ted-tenders/) | EU public tenders and contract awards from TED by keyword, country, CPV code, deadline and value, paging past 250 results | TED Search API v3 |
@@ -24,6 +25,7 @@ node steam-charts/cli.js specials --cc gb > uk-deals.jsonl
 node ats-jobs/cli.js https://boards.greenhouse.io/stripe lever:palantir --title engineer > eng-jobs.jsonl
 node workday-jobs/cli.js https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite --max 100 > nvidia-jobs.jsonl
 node rdap-domain-check/cli.js mybrand.com mybrand.io mybrand.ai
+node podcast-episodes/cli.js --chart technology --max 50 > tech-podcasts.jsonl
 node bluesky-search/cli.js "#opendata" --max 300 > opendata-posts.jsonl
 node hn-who-is-hiring/cli.js --months 3 --keyword rust --remote > rust-jobs.jsonl
 node ted-tenders/cli.js cloud --country DE --since 2026-12-01 > de-cloud-tenders.jsonl
@@ -39,11 +41,12 @@ Every tool here also runs as a hosted Apify Actor with scheduling, CSV/Excel exp
 - [Career Site Jobs Scraper (Greenhouse, Lever, Ashby and 12 more ATS)](https://apify.com/rotiro/ats-jobs-scraper)
 - [Domain Availability Checker & WHOIS (RDAP) + DNS](https://apify.com/rotiro/domain-checker)
 - [Bluesky Scraper](https://apify.com/rotiro/bluesky-scraper)
+- [Apple Podcasts Scraper](https://apify.com/rotiro/apple-podcasts-scraper)
 - [Hacker News Scraper](https://apify.com/rotiro/hacker-news-scraper)
 - [App Store Scraper](https://apify.com/rotiro/app-store-scraper)
 - [EU TED Tenders Scraper](https://apify.com/rotiro/eu-tenders-scraper)
 
-More hosted tools from the same author: [Company Hiring Signals](https://apify.com/rotiro/company-hiring-signals), [SEC EDGAR Scraper](https://apify.com/rotiro/sec-edgar-scraper), [Apple Podcasts Scraper](https://apify.com/rotiro/apple-podcasts-scraper), [UK Find a Tender Scraper](https://apify.com/rotiro/uk-tenders-scraper), [OpenAlex Papers Scraper](https://apify.com/rotiro/openalex-papers-scraper).
+More hosted tools from the same author: [Company Hiring Signals](https://apify.com/rotiro/company-hiring-signals), [SEC EDGAR Scraper](https://apify.com/rotiro/sec-edgar-scraper), [UK Find a Tender Scraper](https://apify.com/rotiro/uk-tenders-scraper), [OpenAlex Papers Scraper](https://apify.com/rotiro/openalex-papers-scraper).
 
 ## Notes
 
