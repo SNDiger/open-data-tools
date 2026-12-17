@@ -6,7 +6,7 @@ Small, dependency-free Node.js tools for public data sources that changed or are
 |---|---|---|
 | [steam-reviews](steam-reviews/) | Steam user reviews and game data through the **new** `IUserReviewsService/GetAppReviews` API (the old `store.steampowered.com/appreviews` endpoint was switched off on 22 October 2026) | Steam Web API |
 | [steam-charts](steam-charts/) | Steam charts: top 100 most played (peak players, last week's rank), top sellers, specials, new releases and coming soon with prices and discounts | Steam Web API + store feed |
-| [ats-jobs](ats-jobs/) | Open jobs of any company on Greenhouse, Lever, Ashby, SmartRecruiters, Recruitee or Workable (title, location, department, URL, salary where published) | Public job-board APIs of those six ATS |
+| [ats-jobs](ats-jobs/) | Open jobs of any company on Greenhouse, Lever, Ashby, SmartRecruiters, Recruitee, Workable, Personio, Teamtailor or Breezy HR (title, location, department, URL, salary where published) | Public job-board APIs and feeds of those nine ATS |
 | [workday-jobs](workday-jobs/) | Job postings from any Workday career site (`*.myworkdayjobs.com`), past the 2,000-result cap | Workday's public career-site JSON |
 | [app-store-reviews](app-store-reviews/) | Apple App Store customer reviews (rating, title, text, version, date) per country, up to 500 per app and country | Apple customer-reviews RSS |
 | [podcast-episodes](podcast-episodes/) | Apple Podcasts search, top charts by genre, and full episode lists from each podcast's RSS feed | iTunes Search API + podcast RSS |

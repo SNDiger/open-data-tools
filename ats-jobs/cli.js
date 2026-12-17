@@ -8,13 +8,13 @@ const titles = values('title');
 const locations = values('location');
 const boards = args.filter((a, i) => !a.startsWith('--') && !(i > 0 && args[i - 1].startsWith('--') && args[i - 1] !== '--descriptions'));
 if (!boards.length) {
-    console.error('Usage: node ats-jobs/cli.js <greenhouse/lever/ashby board URL or ats:slug> [...] [--title word] [--location word] [--descriptions]');
+    console.error('Usage: node ats-jobs/cli.js <job board URL or ats:slug> [...] [--title word] [--location word] [--descriptions]');
     process.exit(1);
 }
 let n = 0;
 for (const b of boards) {
     const ref = parseBoard(b);
-    if (!ref) { console.error(`Not a Greenhouse, Lever or Ashby board: ${b}`); continue; }
+    if (!ref) { console.error(`Not a supported job board (greenhouse, lever, ashby, smartrecruiters, recruitee, workable, personio, teamtailor, breezy): ${b}`); continue; }
     const jobs = await fetchJobs(ref, { descriptions: args.includes('--descriptions') });
     if (!jobs) { console.error(`${b}: board not found`); continue; }
     let kept = 0;
