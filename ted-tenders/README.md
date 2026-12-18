@@ -34,4 +34,4 @@ Source: TED, © European Union. Reuse is allowed with attribution (Commission De
 
 ## Hosted version
 
-[EU TED Tenders Scraper](https://apify.com/rotiro/eu-tenders-scraper) on Apify runs the same search on a schedule, can return only notices that are new since the last run (tender alerts), and exports to CSV/Excel, webhooks or an API. For UK tenders see [UK Find a Tender Scraper](https://apify.com/rotiro/uk-tenders-scraper).
+[EU TED Tenders Scraper](https://apify.com/rotiro/eu-tenders-scraper) on Apify runs the same search on a schedule, can return only notices that are new since the last run (tender alerts), and exports to CSV/Excel, webhooks or an API. For UK tenders see [uk-tenders](../uk-tenders/) or the hosted [UK Find a Tender Scraper](https://apify.com/rotiro/uk-tenders-scraper).
