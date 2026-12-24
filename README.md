@@ -16,6 +16,8 @@ Small, dependency-free Node.js tools for public data sources that changed or are
 | [uk-tenders](uk-tenders/) | UK public tenders and contract awards from Find a Tender by keyword, CPV code, region, value and open deadline, with winning suppliers | Find a Tender OCDS API |
 | [rdap-domain-check](rdap-domain-check/) | Domain availability and registration data through RDAP, the IETF successor of WHOIS, with DNS-over-HTTPS fallback | IANA RDAP bootstrap + registries |
 
+Also here: [nginx-location-tester](nginx-location-tester/), a JetBrains IDE plugin (Java) that shows which nginx `location` block handles a URL.
+
 No API keys, no browser, no proxy. Requires Node.js 20 or newer.
 
 ```bash
