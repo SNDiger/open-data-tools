@@ -1,0 +1,38 @@
+<idea-plugin>
+    <id>io.github.sndiger.locationtester</id>
+    <name>Location Block Tester</name>
+    <vendor url="https://github.com/SNDiger">SNDiger</vendor>
+    <description><![CDATA[
+<p>Type a URL and see which <b>nginx server and location block</b> handles it, and why. No running nginx, no reload, no network.</p>
+<ul>
+  <li><b>The winner and the reason</b>: exact match, longest prefix, <code>^~</code>, or the first regular expression in file order.</li>
+  <li><b>Every other location</b> of that server, with the reason it was not used.</li>
+  <li><b>Server selection</b> by port, <code>server_name</code> (exact, wildcard, regex) and <code>default_server</code>.</li>
+  <li>Nested locations, trailing slash redirects of <code>proxy_pass</code>, percent-encoding, <code>..</code> and <code>merge_slashes</code>.</li>
+  <li>Follows <code>include</code> files and updates while you type, before you save.</li>
+  <li>Double-click a row to jump to the block.</li>
+</ul>
+<p>Open a configuration file, then <b>View | Tool Windows | Location Tester</b>, or right-click in the editor and choose <b>Test URL Against Location Blocks</b>. It works next to any nginx syntax plugin.</p>
+<p>The matching logic is tested by sending thousands of generated requests to a real nginx and comparing the answers. Not simulated: <code>rewrite</code>, <code>if</code>, <code>try_files</code> and other internal redirects. The tool tells you when the chosen block uses them.</p>
+<p>Free and open source: <a href="https://github.com/SNDiger/open-data-tools/tree/main/nginx-location-tester">source code and issues</a>. It collects no data. Written and maintained with the help of an AI assistant (Claude).</p>
+<p>nginx is a trademark of F5, Inc. This plugin is independent and not affiliated with F5.</p>
+    ]]></description>
+    <change-notes><![CDATA[<p>First version.</p>]]></change-notes>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="Location Tester" anchor="bottom" icon="AllIcons.Actions.Find"
+                    factoryClass="io.github.sndiger.locationtester.ui.LocationTesterToolWindowFactory"/>
+    </extensions>
+
+    <actions>
+        <action id="io.github.sndiger.locationtester.TestUrl"
+                class="io.github.sndiger.locationtester.ui.TestUrlAction"
+                text="Test URL Against Location Blocks"
+                description="Show which server and location block handles a URL"
+                icon="AllIcons.Actions.Find">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>
