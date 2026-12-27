@@ -25,7 +25,7 @@ public final class TestUrlAction extends AnAction implements DumbAware {
         VirtualFile file = e.getData(CommonDataKeys.VIRTUAL_FILE);
         boolean usable = e.getProject() != null && file != null && !file.isDirectory();
         // The popup menu only shows it for likely nginx files; Find Action offers it for any file.
-        e.getPresentation().setEnabledAndVisible(usable && (!ActionPlaces.isPopupPlace(e.getPlace()) || LocationTesterPanel.looksLikeConfig(file)));
+        e.getPresentation().setEnabledAndVisible(usable && (!ActionPlaces.EDITOR_POPUP.equals(e.getPlace()) || LocationTesterPanel.looksLikeConfig(file)));
     }
 
     @Override
