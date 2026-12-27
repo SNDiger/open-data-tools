@@ -1,7 +1,7 @@
 <idea-plugin>
     <id>io.github.sndiger.locationtester</id>
     <name>Location Block Tester</name>
-    <vendor url="https://github.com/SNDiger">SNDiger</vendor>
+    <vendor url="https://github.com/SNDiger">SND</vendor>
     <description><![CDATA[
 <p>Type a URL and see which <b>nginx server and location block</b> handles it, and why. No running nginx, no reload, no network.</p>
 <ul>
@@ -17,7 +17,7 @@
 <p>Free and open source: <a href="https://github.com/SNDiger/open-data-tools/tree/main/nginx-location-tester">source code and issues</a>. It collects no data. Written and maintained with the help of an AI assistant (Claude).</p>
 <p>nginx is a trademark of F5, Inc. This plugin is independent and not affiliated with F5.</p>
     ]]></description>
-    <change-notes><![CDATA[<p>First version.</p>]]></change-notes>
+    <change-notes><![CDATA[<p>0.1.1: replaced a call that newer IDE versions mark as deprecated. No change in behaviour.</p><p>0.1.0: first version.</p>]]></change-notes>
 
     <depends>com.intellij.modules.platform</depends>
 
